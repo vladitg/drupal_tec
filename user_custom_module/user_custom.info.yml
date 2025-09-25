@@ -1,0 +1,11 @@
+name: 'User Custom'
+type: module
+description: 'Gestión avanzada de usuarios: listar, crear, editar y asignar roles con teléfono, búsqueda, paginación, estado y roles.'
+core_version_requirement: ^10
+package: Custom
+dependencies:
+  - user
+author: 'Vladimir Tagle González'
+maintainer: 'Vladimir Tagle González'
+email: 'vladitg@gmail.com'
+created: '2025-09-24 09:15 AM'

@@ -1,0 +1,15 @@
+news_custom.list:
+  path: '/news-custom/list'
+  defaults:
+    _controller: '\Drupal\news_custom\Controller\NewsListController::content'
+    _title: 'Listado de noticias'
+  requirements:
+    _permission: 'administer nodes'
+
+news_custom.form:
+  path: '/news-custom/form'
+  defaults:
+    _form: '\Drupal\news_custom\Form\NewsForm'
+    _title: 'Crear / Editar noticia'
+  requirements:
+    _permission: 'administer nodes'

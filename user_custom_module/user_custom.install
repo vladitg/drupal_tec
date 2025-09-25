@@ -1,0 +1,31 @@
+<?php
+/**
+ * @file
+ * Proyecto: Custom Modules
+ * Autor: Vladimir Tagle González
+ * Contacto: vladitg@gmail.com
+ * Creado el: 24/09/2025 09:15 AM
+ * Copyright © 2025 Vladimir Tagle González. Todos los derechos reservados.
+ */
+
+<?php
+function user_custom_install() {
+  $storage = \Drupal::entityTypeManager()->getStorage('field_storage_config')->load('user.field_phone');
+  if (!$storage) {
+    $storage = \Drupal\field\Entity\FieldStorageConfig::create([
+      'field_name' => 'field_phone',
+      'entity_type' => 'user',
+      'type' => 'string',
+      'cardinality' => 1,
+    ]);
+    $storage->save();
+
+    $instance = \Drupal\field\Entity\FieldConfig::create([
+      'field_storage' => $storage,
+      'bundle' => 'user',
+      'label' => 'Teléfono',
+      'required' => FALSE,
+    ]);
+    $instance->save();
+  }
+}

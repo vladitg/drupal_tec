@@ -1,0 +1,106 @@
+<?php
+/**
+ * @file
+ * Proyecto: Custom Modules
+ * Autor: Vladimir Tagle González
+ * Contacto: vladitg@gmail.com
+ * Creado el: 24/09/2025 09:15 AM
+ * Copyright © 2025 Vladimir Tagle González. Todos los derechos reservados.
+ */
+
+<?php
+use Drupal\taxonomy\Entity\Vocabulary;
+use Drupal\field\Entity\FieldStorageConfig;
+use Drupal\field\Entity\FieldConfig;
+use Drupal\node\Entity\NodeType;
+
+function news_custom_install() {
+  // Crear tipo de contenido 'news' si no existe
+  $type = NodeType::load('news');
+  if (!$type) {
+    $type = NodeType::create([
+      'type' => 'news',
+      'name' => 'Noticia',
+    ]);
+    $type->save();
+  }
+
+  // Eliminar campos conflictivos si existen
+  $fields_to_remove = ['body', 'field_body', 'field_categoria', 'field_news_image'];
+  foreach ($fields_to_remove as $field_name) {
+    if ($storage = FieldStorageConfig::loadByName('node', $field_name)) {
+      $instances = \Drupal::entityTypeManager()->getStorage('field_config')->loadByProperties([
+        'field_storage' => $storage,
+        'bundle' => 'news',
+      ]);
+      foreach ($instances as $instance) {
+        $instance->delete();
+      }
+      $storage->delete();
+    }
+  }
+
+  // Crear campo de contenido personalizado
+  $storage = FieldStorageConfig::create([
+    'field_name' => 'field_body',
+    'entity_type' => 'node',
+    'type' => 'text_long',
+    'cardinality' => 1,
+  ]);
+  $storage->save();
+
+  $instance = FieldConfig::create([
+    'field_storage' => $storage,
+    'bundle' => 'news',
+    'label' => 'Contenido',
+    'required' => TRUE,
+  ]);
+  $instance->save();
+
+  // Crear vocabulario 'categorias' si no existe
+  $vocab = Vocabulary::load('categorias');
+  if (!$vocab) {
+    $vocab = Vocabulary::create([
+      'vid' => 'categorias',
+      'name' => 'Categorías',
+      'description' => 'Categorías de noticias',
+    ]);
+    $vocab->save();
+  }
+
+  // Campo de categoría
+  $storage_cat = FieldStorageConfig::create([
+    'field_name' => 'field_categoria',
+    'entity_type' => 'node',
+    'type' => 'entity_reference',
+    'settings' => ['target_type' => 'taxonomy_term'],
+    'cardinality' => 1,
+  ]);
+  $storage_cat->save();
+
+  $instance_cat = FieldConfig::create([
+    'field_storage' => $storage_cat,
+    'bundle' => 'news',
+    'label' => 'Categoría',
+    'required' => TRUE,
+    'settings' => ['handler_settings' => ['target_bundles' => ['categorias' => 'categorias']]],
+  ]);
+  $instance_cat->save();
+
+  // Campo de imagen
+  $storage_img = FieldStorageConfig::create([
+    'field_name' => 'field_news_image',
+    'entity_type' => 'node',
+    'type' => 'image',
+    'cardinality' => 1,
+  ]);
+  $storage_img->save();
+
+  $instance_img = FieldConfig::create([
+    'field_storage' => $storage_img,
+    'bundle' => 'news',
+    'label' => 'Imagen',
+    'required' => FALSE,
+  ]);
+  $instance_img->save();
+}

@@ -1,0 +1,19 @@
+<?php
+/**
+ * @file
+ * Proyecto: Custom Modules
+ * Autor: Vladimir Tagle González
+ * Contacto: vladitg@gmail.com
+ * Creado el: 24/09/2025 09:15 AM
+ * Copyright © 2025 Vladimir Tagle González. Todos los derechos reservados.
+ */
+
+<?php
+use Drupal\Core\Routing\RouteMatchInterface;
+
+function user_custom_help($route_name, RouteMatchInterface $route_match) {
+  switch ($route_name) {
+    case 'help.page.user_custom':
+      return '<p>Módulo User Custom: listado y gestión de usuarios con campo Teléfono, roles y Estado.</p>';
+  }
+}

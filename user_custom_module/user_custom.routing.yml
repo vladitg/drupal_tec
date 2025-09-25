@@ -1,0 +1,15 @@
+user_custom.list:
+  path: '/user-custom/users'
+  defaults:
+    _controller: '\Drupal\user_custom\Controller\UserListController::content'
+    _title: 'Lista de usuarios'
+  requirements:
+    _permission: 'administer users'
+
+user_custom.form:
+  path: '/user-custom/user-form'
+  defaults:
+    _form: '\Drupal\user_custom\Form\UserForm'
+    _title: 'Crear / Editar usuario'
+  requirements:
+    _permission: 'administer users'
